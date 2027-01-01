@@ -4,12 +4,15 @@ For Centrally manage application export traffic, A/B testing, etc.
 
 Perhaps the smallest nginx forward proxy server docker images.
 
+The local recipe pairs Nginx 1.28.3 with the v0.0.7 CONNECT module. The upstream patch does not apply cleanly to 1.30 or 1.31. Keep this unauthenticated example isolated.
+
 ## Usage
 
 start nginx server first:
 
 ```bash
-docker run --rm -d -p 8080:80 soulteary/docker-nginx-forward-proxy
+docker build -t nginx-forward-proxy:local .
+docker run --rm -d -p 127.0.0.1:8080:80 nginx-forward-proxy:local
 ```
 
 Refer to the post for setting environment variables:
